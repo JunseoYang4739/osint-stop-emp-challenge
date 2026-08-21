@@ -130,6 +130,21 @@
         >
             Download Image
         </a>
+               <div class="card">
+                <h2>Submit Flag</h2>
+
+                <input
+                        type="text"
+                        id="flagInput1"
+                        placeholder="pecan{FLAG}"
+                >
+
+                <button class="button" onclick="checkFlag1()">
+                        Submit
+                </button>
+
+                <p id="result1"></p>
+        </div>
     </div>
 
     <!-- Hints -->
@@ -192,22 +207,20 @@
                 </p>
 
                 <p>
-                    This reveals the flag to be:
+                    This reveals the flag to be: pecan{BOOOP}
                 </p>
+
+                
+ 
+                <h3>Flag</h3>
 
                 <div class="flag">
                     pecan{BOOOP}
                 </div>
- 
-                <h3>Flag</h3>
-
-                <p>
-                    Flag=pecan{BOOOP}
-                </p>
             </div>
         </details>
     </div>
-
+    </div>
     <!-- Part 2 -->
     <div class="card">
         <h2>Challenge P2</h2>
@@ -224,6 +237,21 @@
             pecan{Flag}. It should be all lowercase except the first letter 
             which should be upper case. 
         </p>
+        <div class="card">
+                <h2>Submit Flag</h2>
+
+                <input
+                        type="text"
+                        id="flagInput2"
+                        placeholder="pecan{Flag}"
+                >
+
+                <button class="button" onclick="checkFlag2()">
+                        Submit
+                </button>
+
+                <p id="result2"></p>
+        </div>
     </div>
 
     <!-- Hints -->
@@ -340,23 +368,46 @@
                 </p>
 
                 <p>
-                    This reveals the flag to be:
+                    This reveals the flag to be: pecan{Busan}
                 </p>
+
+ 
+                <h3>Flag</h3>
 
                 <div class="flag">
                     pecan{Busan}
                 </div>
- 
-                <h3>Flag</h3>
-
-                <p>
-                    Flag=pecan{Busan}
-                </p>
             </div>
         </details>
     </div>
 
 </div>
 
+
 </body>
+<script>
+    function checkFlag1() {
+        const input = document.getElementById("flagInput1").value.trim();
+        const result = document.getElementById("result1");
+
+        if (input === "pecan{BOOOP}") {
+            result.textContent = "Correct!";
+        } else {
+            result.textContent = "Incorrect.";
+        }
+    }
+    function checkFlag2() {
+        const input = document.getElementById("flagInput2").value.trim();
+        const result = document.getElementById("result2");
+
+        if (input === "pecan{Busan}") {
+            result.textContent = "Correct!";
+        } else {
+            result.textContent = "Incorrect.";
+        }
+    }
+</script>
 </html>
+
+
+
