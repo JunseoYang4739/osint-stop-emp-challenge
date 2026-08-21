@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stop the EMP!!</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #111827;
+            color: #f3f4f6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #9ca3af;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #1f2937;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .challenge-image {
+            display: block;
+            max-width: 100%;
+            max-height: 600px;
+            margin: 20px auto;
+            border-radius: 8px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #374151;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .button:hover {
+            background: #4b5563;
+        }
+
+        details {
+            background: #111827;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .hint {
+            color: #d1d5db;
+            margin-top: 15px;
+        }
+
+        .solution {
+            color: #d1d5db;
+            margin-top: 15px;
+        }
+
+        .flag {
+            font-family: monospace;
+            background: #111827;
+            padding: 10px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Stop the EMP!!</h1>
+
+    <!-- Challenge -->
+    <div class="card">
+        <h2>Challenge P1</h2>
+
+        <p>
+            HELP! A well known cyber criminal is planning to EMP a city but we 
+            don't know which one! Try find their personal github account so we 
+            can try figure it out. 
+        </p>
+
+        <p>
+            The flag will be in a publically accessible github account and the 
+            flag will be in one of their repositories in the format:
+            pecan{FLAG}. All characters should be capitalised. 
+        </p>
+
+        <img
+            src="challenge.jpeg"
+            alt="OSINT challenge image"
+            class="challenge-image"
+        >
+
+        <a
+            class="button"
+            href="challenge.jpeg"
+            download
+        >
+            Download Image
+        </a>
+    </div>
+
+    <!-- Hints -->
+    <div class="card">
+        <h2>Hints</h2>
+
+        <details>
+            <summary>Hint 1</summary>
+            <p class="hint">
+                Who is that? Have you found their full name?
+            </p>
+        </details>
+
+        <details>
+            <summary>Hint 2</summary>
+            <p class="hint">
+                Try searching for the account on github.
+            </p>
+        </details>
+
+    <!-- Solution -->
+    <div class="card">
+        <h2>Solution</h2>
+
+        <details>
+            <summary>Reveal Solution</summary>
+
+            <div class="solution">
+
+                <h3>Step 1 - Find the identiry of the hacker</h3>
+
+                <p>
+                    Reverse image search the image to find out that the hacker
+                    (or at least their alias) is "Sombra". 
+                </p>
+
+                <pre><code></code></pre>
+
+                <h3>Step 2 - Find their real identity</h3>
+
+                <p>
+                    Searching for Sombra on github returns no relevant accounts.
+                    Since its a personal account, we can try find her real name
+                    to get to her account. Simply google Sombra's real name and 
+                    find it to be "Olivia Colomar" 
+                </p>
+
+                <h3>Step 3 - Find the github</h3>
+
+                <p>
+                    Search for Olivia Colomar on github, go to the users tab 
+                    and there is her account. 
+                </p>
+
+                <h3>Step 4 - Find the flag</h3>
+
+                <p>
+                    Inside the abilities repository, we can find the flag in the
+                    EMP directory in EMP.txt
+                </p>
+
+                <p>
+                    This reveals the flag to be:
+                </p>
+
+                <div class="flag">
+                    pecan{BOOOP}
+                </div>
+ 
+                <h3>Flag</h3>
+
+                <p>
+                    Flag=pecan{BOOOP}
+                </p>
+            </div>
+        </details>
+    </div>
+
+    <!-- Part 2 -->
+    <div class="card">
+        <h2>Challenge P2</h2>
+
+        <p>
+            Great! We've found her github account and gained access to her 
+            top secret abilities! Our engineers have been able to reverse
+            engineer her gadgets and we have developed countermeasures. Now, we
+            need you to find which city she will attack next!. 
+        </p>
+
+        <p>
+            The flag will be the final city you find and will be in the format:
+            pecan{Flag}. It should be all lowercase except the first letter 
+            which should be upper case. 
+        </p>
+    </div>
+
+    <!-- Hints -->
+    <div class="card">
+        <h2>Hints</h2>
+
+        <details>
+            <summary>Hint 1 (how do I decode it?)</summary>
+            <p class="hint">
+                How would you convert numbers to a location? Try add decimal 
+                points too. 
+            </p>
+        </details>
+
+        <details>
+            <summary>Hint 2 (How do I find the locations?)</summary>
+            <p class="hint">
+                Try googling things, looking at exif data, googling towns and 
+                what city they're in, reverse image searching and looking at 
+                flight data. 
+            </p>
+        </details>
+
+    <!-- Solution -->
+    <div class="card">
+        <h2>Solution</h2>
+
+        <details>
+            <summary>Reveal Solution</summary>
+
+            <div class="solution">
+
+                <h3>Step 1 - Open the travel-blog repo</h3>
+
+                <p>
+                    You've fully utilised the abilities repo, now let's focus on
+                    the other one. 
+                </p>
+
+                <pre><code></code></pre>
+
+                <h3>Step 2 - open the readme</h3>
+
+                <p>
+                    The readme tells us to firstly find the cities the photos 
+                    were taken in and the date and time they were taken. It also
+                    hints that we should be looking for a COORDINATE
+                </p>
+
+                <h3>Step 3 - Find the dates and times</h3>
+
+                <p>
+                    You can find the date and times for all of the images in the 
+                    exifdata of the images in the DateTimeOriginal tags. This 
+                    gives us the order of: tower, car, station, robot, award, 
+                    selfie and ticket. 
+                </p>
+
+                <h3>Step 4 - Find the cities of the images</h3>
+
+                <h4>Pyramid</h4>
+                <p>
+                    These are the pyramids of Giza in <strong>Giza</strong>. 
+                </p>
+                <h4>Car</h4>
+                <p>
+                    We can reverse image this location (from a video game) and 
+                    it gives us <strong>Tokyo</strong>
+                </p>
+                <h4>Station</h4>
+                <p>
+                    It is Normanhurst station which is in <strong>Sydney</strong> 
+                </p>
+                <h4>Robot</h4>
+                <p>
+                    Upon searching 4788 WARP, we get the Western Australia 
+                    Robotics Playoffs which is hosted by Curtin University 
+                    which is in <strong>Perth</strong> 
+                </p>
+                <h4>Award</h4>
+                <p>
+                    The award is from ACU which is the Australian Catholic
+                    University which is in <strong>Sydney</strong> 
+                </p>
+                <h4>Selfie</h4>
+                <p>
+                    When looking at the metadata for this image, we also get the
+                    GPS position tag. Putting this into google maps 
+                    (after removing "deg")
+                    gives us a location in <strong>Oaxaca City</strong> 
+                </p>
+                <h4>Ticket</h4>
+                <p>
+                    The ticket shows flight number AM379. Looking this up on 
+                    flight radar gets us the recent flight landing and takeoffs 
+                    to be from San Jose to Mexico City. To know if she is 
+                    boarding or alighting we should check the time on the exif 
+                    data. The date and time matches up to the August 15th flight
+                    and lets us know she is in <strong>Mexico City</strong> 
+                </p>
+                <h3>Step 5 - Find the code</h3>
+                <p>
+                    Looking inside the website txt we find a simple substitution
+                    cipher where letters become numbers. This could be useful
+                    in turning letters into coodrinates as we were hinted to do.  
+                </p>
+
+                <h3>Step 6 - Decode the message and get the flag</h3>
+                <p>
+                    We have the first letters of each city to be GTSPSOM. 
+                    Translating them into numbers gives us 315,129. These are 
+                    invalid 316 is an invalid latitude so we can translate it to
+                    31.5. Searching 31.5,129 into maps places us in Busan. 
+                </p>
+
+                <p>
+                    This reveals the flag to be:
+                </p>
+
+                <div class="flag">
+                    pecan{Busan}
+                </div>
+ 
+                <h3>Flag</h3>
+
+                <p>
+                    Flag=pecan{Busan}
+                </p>
+            </div>
+        </details>
+    </div>
+
+</div>
+
+</body>
+</html>
