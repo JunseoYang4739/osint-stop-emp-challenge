@@ -386,25 +386,31 @@
 
 </body>
 <script>
-    function checkFlag1() {
-        const input = document.getElementById("flagInput1").value.trim();
-        const result = document.getElementById("result1");
-
-        if (input === "pecan{BOOOP}") {
-            result.textContent = "Correct!";
-        } else {
-            result.textContent = "Incorrect.";
-        }
+    async function sha256(text) {
+        const bytes = new TextEncoder().encode(text);
+        const digest = await crypto.subtle.digest("SHA-256", bytes);
+        return Array.from(new Uint8Array(digest))
+            .map(b => b.toString(16).padStart(2, "0"))
+            .join("");
     }
-    function checkFlag2() {
-        const input = document.getElementById("flagInput2").value.trim();
-        const result = document.getElementById("result2");
 
-        if (input === "pecan{Busan}") {
-            result.textContent = "Correct!";
-        } else {
-            result.textContent = "Incorrect.";
-        }
+    async function checkFlag(inputId, resultId, expectedHash) {
+        const input = document.getElementById(inputId).value.trim();
+        const result = document.getElementById(resultId);
+
+        result.textContent = (await sha256(input)) === expectedHash
+            ? "Correct!"
+            : "Incorrect.";
+    }
+
+    function checkFlag1() {
+        checkFlag("flagInput1", "result1",
+            "04714f1da54a21f410f4f540123a329581fb4aced3495eef62d0ff9cb321f527");
+    }
+
+    function checkFlag2() {
+        checkFlag("flagInput2", "result2",
+            "c0c1b2f716c9b6bb651e9d800152470d49395544aca39085d82ab43450ac345c");
     }
 </script>
 </html>
